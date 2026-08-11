@@ -43,7 +43,7 @@ Create a folder called stages-unpacked inside the ``res://`` path
 ![res://stages-unpacked](guideImages/folder.png)
 
 Inside it create a folder that follows the naming scheme of ``author-packName`` (for example wojtasa-testLevel).
-[A sample ``stage_template.tscn`` is included in the releases page to help you get started.](https://raw.githubusercontent.com/wojtas3422/nophenia-level-loader-plugin/refs/heads/master/stage_testLevel.tscn)
+[A sample ``stage_template.tscn`` is included in the releases page to help you get started.](https://raw.githubusercontent.com/wojtas3422/nophenia-level-loader-plugin/releases)
 Move the scene file into your ``author-packName`` folder and open it.
 Rename the two highlighted nodes to your stage's name.
 You might want to take a look at the properties the stage_stageName node has in the insepctor on the right side after left clicking it.
