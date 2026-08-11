@@ -65,11 +65,11 @@ The recommended way of exporting your levels is by using the godot plugin.
 
 Download the ``nophenia_level_exporter_plugin.zip`` file from the [releases page.](https://github.com/wojtas3422/nophenia-level-loader-plugin/releases)
 
+Extract the zip file and move it into the ``addons`` folder in your godot project.
+
 Your folder structure should look as in the following picture:
 
 ![res://addons/nophenia_level_exporter/plugin.cfg](guideImages/pluginStructure.png)
-
-Extract the zip file and move it into the ``addons`` folder in your godot project.
 
 Then press "Project" at the top left corner of godot -> Project settings -> Plugins -> Check "nophenia Level Exporter"
 
