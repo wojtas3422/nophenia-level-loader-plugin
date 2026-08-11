@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d0ccpjw72o3a2"]
+
+[node name="window" type="Window" unique_id=1496627638]
+oversampling_override = 1.0
+initial_position = 2
+size = Vector2i(300, 400)
+
+[node name="margin_container" type="MarginContainer" parent="." unique_id=889445436]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="scroll_container" type="ScrollContainer" parent="margin_container" unique_id=823060253]
+propagate_maximum_size = true
+layout_mode = 2
+
+[node name="levels_list" type="VBoxContainer" parent="margin_container/scroll_container" unique_id=1264984475]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3

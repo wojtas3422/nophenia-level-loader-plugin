@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://ccoaj7rkfdgek"]
+
+[ext_resource type="Script" uid="uid://ndus1u2ydagx" path="res://addons/nophenia_level_exporter/scripts/menu_global.gd" id="1_w36ll"]
+[ext_resource type="PackedScene" uid="uid://d0ccpjw72o3a2" path="res://addons/nophenia_level_exporter/resources/file_picker.tscn" id="2_imxja"]
+
+[node name="current_map" type="Control" unique_id=577197012]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_w36ll")
+
+[node name="margin_container" type="MarginContainer" parent="." unique_id=2022063704]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="v_box_container" type="VBoxContainer" parent="margin_container" unique_id=868853082]
+layout_mode = 2
+
+[node name="label" type="Label" parent="margin_container/v_box_container" unique_id=490083795]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Amazing nophenia level exporeter ui :3"
+horizontal_alignment = 1
+
+[node name="h_box_container" type="HBoxContainer" parent="margin_container/v_box_container" unique_id=1975047936]
+layout_mode = 2
+
+[node name="export_container" type="VBoxContainer" parent="margin_container/v_box_container/h_box_container" unique_id=1863718049]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="label" type="Label" parent="margin_container/v_box_container/h_box_container/export_container" unique_id=71139903]
+layout_mode = 2
+text = "Export map"
+horizontal_alignment = 1
+
+[node name="pick_map_button" type="Button" parent="margin_container/v_box_container/h_box_container/export_container" unique_id=1120815478]
+layout_mode = 2
+text = "Pick map to export"
+
+[node name="h_box_container" type="HBoxContainer" parent="margin_container/v_box_container/h_box_container/export_container" unique_id=291277053]
+layout_mode = 2
+
+[node name="label" type="Label" parent="margin_container/v_box_container/h_box_container/export_container/h_box_container" unique_id=212952187]
+layout_mode = 2
+text = "Currently selected map: "
+
+[node name="current_map" type="LineEdit" parent="margin_container/v_box_container/h_box_container/export_container/h_box_container" unique_id=371980788]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Pick a map first..."
+editable = false
+
+[node name="h_box_container2" type="HBoxContainer" parent="margin_container/v_box_container/h_box_container/export_container" unique_id=1987918315]
+layout_mode = 2
+
+[node name="label" type="Label" parent="margin_container/v_box_container/h_box_container/export_container/h_box_container2" unique_id=729547664]
+layout_mode = 2
+text = "Export directory:"
+
+[node name="export_dir" type="LineEdit" parent="margin_container/v_box_container/h_box_container/export_container/h_box_container2" unique_id=143873974]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "C:/Users/wojtasa/AppData/Roaming/nophenia/custom_levels"
+
+[node name="export_file_picker" type="Button" parent="margin_container/v_box_container/h_box_container/export_container/h_box_container2" unique_id=976907500]
+layout_mode = 2
+text = "..."
+
+[node name="export_button" type="Button" parent="margin_container/v_box_container/h_box_container/export_container" unique_id=662064992]
+layout_mode = 2
+text = "Export map"
+
+[node name="Manifest_container" type="VBoxContainer" parent="margin_container/v_box_container/h_box_container" unique_id=1887364035]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="label" type="Label" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=965855371]
+layout_mode = 2
+text = "Manifest editor"
+horizontal_alignment = 1
+
+[node name="label2" type="Label" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=843355256]
+layout_mode = 2
+text = "Not implemented yet. Every value here is determined by the pack's folder name, making those options useless as of now. The fileds here might be used in a future update."
+autowrap_mode = 3
+
+[node name="h_box_container" type="HBoxContainer" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=2052193849]
+layout_mode = 2
+alignment = 1
+
+[node name="label" type="Label" parent="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container" unique_id=769250169]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Map Pack name:"
+
+[node name="pack_name" type="LineEdit" parent="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container" unique_id=2007558964]
+layout_mode = 2
+size_flags_horizontal = 3
+editable = false
+
+[node name="h_box_container2" type="HBoxContainer" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=1572833937]
+layout_mode = 2
+
+[node name="label" type="Label" parent="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container2" unique_id=1888786867]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Author name:"
+
+[node name="author_name" type="LineEdit" parent="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container2" unique_id=322347037]
+layout_mode = 2
+size_flags_horizontal = 3
+editable = false
+
+[node name="h_box_container3" type="HBoxContainer" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=1498447222]
+layout_mode = 2
+
+[node name="label" type="Label" parent="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container3" unique_id=2009386777]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Pack version:"
+
+[node name="pack_version" type="LineEdit" parent="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container3" unique_id=180827978]
+layout_mode = 2
+size_flags_horizontal = 3
+editable = false
+
+[node name="button" type="Button" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=590165442]
+layout_mode = 2
+disabled = true
+text = "Save to manifest.json"
+
+[node name="level_picker_window" parent="." unique_id=1496627638 instance=ExtResource("2_imxja")]
+unique_name_in_owner = true
+title = "Select a map"
+initial_position = 4
+size = Vector2i(500, 400)
+visible = false
+
+[node name="file_dialog" type="FileDialog" parent="." unique_id=2065594604]
+unique_name_in_owner = true
+oversampling_override = 1.0
+title = "Open a Directory"
+initial_position = 4
+file_mode = 2
+display_mode = 1
+access = 2
+deleting_enabled = false
+
+[connection signal="pressed" from="margin_container/v_box_container/h_box_container/export_container/pick_map_button" to="." method="_on_pick_map_button_pressed"]
+[connection signal="pressed" from="margin_container/v_box_container/h_box_container/export_container/h_box_container2/export_file_picker" to="." method="_on_path_picker_button_pressed"]
+[connection signal="pressed" from="margin_container/v_box_container/h_box_container/export_container/export_button" to="." method="_on_export_button_pressed"]
+[connection signal="close_requested" from="level_picker_window" to="." method="_on_level_picker_window_close_requested"]
+[connection signal="dir_selected" from="file_dialog" to="." method="_on_file_dialog_dir_selected"]
+
+[editable path="level_picker_window"]
