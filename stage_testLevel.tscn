@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://rk367ab2mm1m"]
+
+[ext_resource type="Script" uid="uid://xkfelnvh5g7h" path="res://gdscript/stage.gd" id="1_yqggg"]
+[ext_resource type="Script" uid="uid://vc0rdta8u0ko" path="res://gdscript/entrance.gd" id="2_jxa0i"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yqggg"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_jxa0i"]
+sky_material = SubResource("ProceduralSkyMaterial_yqggg")
+
+[sub_resource type="Environment" id="Environment_hdcxm"]
+background_mode = 2
+sky = SubResource("Sky_jxa0i")
+
+[sub_resource type="BoxMesh" id="BoxMesh_ehhr6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ehhr6"]
+
+[node name="stage_stageName" type="Node3D" unique_id=796103111 node_paths=PackedStringArray("_entrance")]
+script = ExtResource("1_yqggg")
+stage_name = "stageName"
+stage_name_alt = "stageName_alt"
+has_anomaly = false
+_entrance = [NodePath("entrance")]
+
+[node name="stageName" type="Node3D" parent="." unique_id=1288456759]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="stageName" unique_id=1487992119]
+environment = SubResource("Environment_hdcxm")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="stageName" unique_id=1356088282]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.731352, 0)
+shadow_enabled = true
+
+[node name="mesh_instance_3d" type="MeshInstance3D" parent="stageName" unique_id=1418689499]
+transform = Transform3D(3.059237, 0, 0, 0, 1, 0, 0, 0, 3.14873, -0.0824846, -0.5295261, 0)
+mesh = SubResource("BoxMesh_ehhr6")
+
+[node name="static_body_3d" type="StaticBody3D" parent="stageName/mesh_instance_3d" unique_id=1092115788]
+
+[node name="collision_shape_3d" type="CollisionShape3D" parent="stageName/mesh_instance_3d/static_body_3d" unique_id=1190955457]
+shape = SubResource("BoxShape3D_ehhr6")
+
+[node name="entrance" type="Node3D" parent="." unique_id=616085041]
+script = ExtResource("2_jxa0i")
+metadata/_custom_type_script = "uid://vc0rdta8u0ko"

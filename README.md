@@ -42,17 +42,15 @@ Create a folder called stages-unpacked inside the ``res://`` path
 
 ![alt text](guideImages/folder.png)
 
-Inside it create a folder that follows the naming scheme of ``author-LevelName`` (for example wojtasa-testLevel).
-Then inside of it create your scene, **make sure it's a 3d scene.** Prepend ``stage_`` to it's name (for example ``stage_testLevel``).
+Inside it create a folder that follows the naming scheme of ``author-packName`` (for example wojtasa-testLevel).
+[Here is a sample scene file to get you started.]()
+Move the scene file into your ``author-packName`` folder and open it.
+Rename the two highlighted nodes to your stage's name.
+You might want to take a look at the properties the stage_stageName node has in the insepctor on the right side after left clicking it.
 
-Open your scene and add your stage and entrance nodes.
+![alt text](guideImages/templateRename.png)
 
-![alt text](guideImages/rootNode.png)
-![alt text](guideImages/stageNode.png)
-
-Press right click on your newly created node and add a ``entrance`` node, this will serve as your spawn point.
-
-That's it! Start making your own level using any tools godot provides. The level itself will be unpacked inside the game using the same directory structure you created. You are free to create any folders and scripts for your stage.
+That's it! Start making your own level using any tools godot provides. You can additionally use assets included in the game provided you don't copy them over to your folder and use them from the project directly. The level itself will be unpacked inside the game using the same directory structure you created. You are free to create any folders and scripts for your stage.
 
 ## Testing the level
 The easiest way to test your level is to make it the main scene and pressing play on the top right corner of your screen or by pressing ``F5``.
@@ -60,7 +58,11 @@ The easiest way to test your level is to make it the main scene and pressing pla
 ![alt text](guideImages/mainScene.png)
 
 ### Making level "packs"
-The level loader extracts the zip file as is into stages-unpcacked. The teleport menu searches that folder for ``stage_*.tscn`` files, which means every stage should be visible if you follow the naming convention.
+The level loader extracts the zip file as is into ``res://``, if it includes the proper folder structure. [The teleport menu mod](https://github.com/wojtas3422/nophenia-teleport-menu) (which is currently the only way of accessing custom levels) searches that folder for ``stage_*.tscn`` files, which means every stage should be visible if you follow the naming convention.
 
 ## Exporting your level
-TBD, make export tool and potentially manifests so additional data can be added.
+The recommended way of exporting your levels is by using the godot plugin.
+
+Download the ``nophenia_level_exporter_plugin.zip`` file from the [releases page.](https://github.com/wojtas3422/nophenia-level-loader-plugin/releases)
+
+Extract the zip file and move it into the ``addons`` folder in your godot project.
