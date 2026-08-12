@@ -2,10 +2,14 @@
 extends Control
 
 var directory_list: VBoxContainer
+var file_names: Array
+var config = ConfigFile.new()
 
 func _ready():
 	add_to_group("level_exporter_menu")
-	%export_dir.text = ProjectSettings.globalize_path("user://custom_levels")
+	config.load("user://level_exporter.cfg")
+	%export_dir.text = config.get_value("settings", "export_dir", ProjectSettings.globalize_path("user://custom_levels"))
+	%current_map.text = config.get_value("settings", "current_map", "")
 	directory_list = %level_picker_window.get_node("%levels_list")
 
 func _on_export_button_pressed() -> void:
@@ -13,24 +17,59 @@ func _on_export_button_pressed() -> void:
 	var package_name = %current_map.text.split("/")[-1]
 	if !export_dir.is_empty() && !package_name.is_empty():
 		var zip_writer = ZIPPacker.new()
+		
 		zip_writer.open(export_dir.path_join(package_name + ".zip"))
 		zip_writer.add_directory("stages-unpacked".path_join(package_name))
-		_pack_files_in_dir("stages-unpacked".path_join(package_name), zip_writer)
+		_pack_files_in_dir("res://stages-unpacked".path_join(package_name), zip_writer)
+		_pack_godot_files(file_names, zip_writer)
 		zip_writer.close()
 		if OS.has_feature("macos"):
 			export_dir = "file://" + export_dir
 		OS.shell_open(export_dir)
+		file_names = []
+
+func _pack_godot_files(files, zip_writer):
+	zip_writer.add_directory(".godot/imported/")
+	var godot_files = DirAccess.get_files_at("res://.godot/imported/")
+	var files_to_pack: Array
+	for _file in files:
+		for _godot_file in godot_files:
+			if _godot_file.contains(_file):
+				files_to_pack.append(_godot_file)
+	files_to_pack = unique_array_normalized(files_to_pack)
+	for _file in files_to_pack:
+		zip_writer.start_file(".godot/imported/".path_join(_file))
+		var file_bytes = FileAccess.get_file_as_bytes("res://.godot/imported/".path_join(_file))
+		zip_writer.write_file(file_bytes)
+		zip_writer.close_file()
+
+# Stolen from https://forum.godotengine.org/t/remove-duplicate-entries-from-arrays/139268/12 :nia:
+func unique_array_normalized(array: Array) -> Array:
+	var output := {}
+	for element in array:
+		if not element in output:
+			output[element] = true
+	return output.keys()
 
 func _pack_files_in_dir(dir, zip_writer):
-	for file in ResourceLoader.list_directory(dir):
-		if file.ends_with("/"):
-			zip_writer.add_directory(dir.path_join(file))
-			_pack_files_in_dir(dir.path_join(file), zip_writer)
+	var files = DirAccess.get_files_at(dir)
+	var dirs_current = DirAccess.get_directories_at(dir)
+	var dirs_with_slash: Array
+	for _dir in dirs_current:
+		dirs_with_slash.append(_dir + "/")
+	files.append_array(dirs_with_slash)
+	for _file in files:
+		if _file.ends_with("/"):
+			# Actions if a dir
+			zip_writer.add_directory(dir.path_join(_file).replace("res://", ""))
+			_pack_files_in_dir(dir.path_join(_file), zip_writer)
 		else:
-			zip_writer.start_file(dir.path_join(file))
-			var file_bytes = FileAccess.get_file_as_bytes("res://".path_join(dir).path_join(file))
+			# Actions if a file
+			zip_writer.start_file(dir.path_join(_file).replace("res://", ""))
+			var file_bytes = FileAccess.get_file_as_bytes(dir.path_join(_file))
 			zip_writer.write_file(file_bytes)
 			zip_writer.close_file()
+			file_names.append(_file)
 
 func generate_dir_buttons() -> void:
 	var levels = ResourceLoader.list_directory("res://stages-unpacked")
@@ -41,6 +80,9 @@ func generate_dir_buttons() -> void:
 		button.set_anchors_preset(Control.PRESET_FULL_RECT)
 		button.pressed.connect(func ():
 			%current_map.text = "res://stages-unpacked".path_join(button.text)
+			config.set_value("settings", "current_map", "res://stages-unpacked".path_join(button.text))
+			config.save("user://level_exporter.cfg")
+			
 			%level_picker_window.hide()
 			clear_directory_list() 
 		)
@@ -60,7 +102,12 @@ func _on_pick_map_button_pressed() -> void:
 	%level_picker_window.popup_centered()
 
 func _on_file_dialog_dir_selected(dir: String) -> void:
-	self.text = dir
+	%export_dir.text = dir
+	%export_dir.emit_signal("text_changed", dir)
 
 func _on_path_picker_button_pressed() -> void:
 	%file_dialog.popup_file_dialog()
+
+func _on_export_dir_text_changed(new_text) -> void:
+	config.set_value("settings", "export_dir", new_text)
+	config.save("user://level_exporter.cfg")
