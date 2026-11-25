@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://ccoaj7rkfdgek"]
+[gd_scene format=3 uid="uid://by300xun5dft3"]
 
-[ext_resource type="Script" uid="uid://ndus1u2ydagx" path="res://addons/nophenia_level_exporter/scripts/menu_global.gd" id="1_w36ll"]
-[ext_resource type="PackedScene" uid="uid://d0ccpjw72o3a2" path="res://addons/nophenia_level_exporter/resources/file_picker.tscn" id="2_imxja"]
+[ext_resource type="Script" uid="uid://bpu52uxbpd32v" path="res://addons/nophenia_level_exporter/scripts/menu_global.gd" id="1_imxja"]
+[ext_resource type="PackedScene" uid="uid://cxnviugc48pd" path="res://addons/nophenia_level_exporter/resources/file_picker.tscn" id="2_dfypj"]
 
 [node name="current_map" type="Control" unique_id=577197012]
 layout_mode = 3
@@ -12,7 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-script = ExtResource("1_w36ll")
+script = ExtResource("1_imxja")
 
 [node name="margin_container" type="MarginContainer" parent="." unique_id=2022063704]
 layout_mode = 1
@@ -76,7 +76,7 @@ text = "Export directory:"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "C:/Users/wojtasa/AppData/Roaming/nophenia/custom_levels"
+text = "/home/wojtas/.local/share/nophenia/custom_levels"
 
 [node name="export_file_picker" type="Button" parent="margin_container/v_box_container/h_box_container/export_container/h_box_container2" unique_id=976907500]
 layout_mode = 2
@@ -92,13 +92,26 @@ size_flags_horizontal = 3
 
 [node name="label" type="Label" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=965855371]
 layout_mode = 2
-text = "Manifest editor"
+text = "Map creator"
 horizontal_alignment = 1
 
 [node name="label2" type="Label" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=843355256]
 layout_mode = 2
-text = "Not implemented yet. Every value here is determined by the pack's folder name, making those options useless as of now. The fileds here might be used in a future update."
+text = "Creates a template map for you. Remember to keep stage.tscn file consistently named with the map pack folder."
 autowrap_mode = 3
+
+[node name="h_box_container2" type="HBoxContainer" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=1572833937]
+layout_mode = 2
+
+[node name="label" type="Label" parent="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container2" unique_id=1888786867]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Author name:"
+
+[node name="author_name" type="LineEdit" parent="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container2" unique_id=322347037]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="h_box_container" type="HBoxContainer" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=2052193849]
 layout_mode = 2
@@ -110,42 +123,16 @@ size_flags_horizontal = 3
 text = "Map Pack name:"
 
 [node name="pack_name" type="LineEdit" parent="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container" unique_id=2007558964]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-editable = false
 
-[node name="h_box_container2" type="HBoxContainer" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=1572833937]
+[node name="create_template_button" type="Button" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=590165442]
+unique_name_in_owner = true
 layout_mode = 2
+text = "Create template"
 
-[node name="label" type="Label" parent="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container2" unique_id=1888786867]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Author name:"
-
-[node name="author_name" type="LineEdit" parent="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container2" unique_id=322347037]
-layout_mode = 2
-size_flags_horizontal = 3
-editable = false
-
-[node name="h_box_container3" type="HBoxContainer" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=1498447222]
-layout_mode = 2
-
-[node name="label" type="Label" parent="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container3" unique_id=2009386777]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Pack version:"
-
-[node name="pack_version" type="LineEdit" parent="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container3" unique_id=180827978]
-layout_mode = 2
-size_flags_horizontal = 3
-editable = false
-
-[node name="button" type="Button" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=590165442]
-layout_mode = 2
-disabled = true
-text = "Save to manifest.json"
-
-[node name="level_picker_window" parent="." unique_id=1496627638 instance=ExtResource("2_imxja")]
+[node name="level_picker_window" parent="." unique_id=1496627638 instance=ExtResource("2_dfypj")]
 unique_name_in_owner = true
 title = "Select a map"
 initial_position = 4
@@ -165,6 +152,9 @@ deleting_enabled = false
 [connection signal="pressed" from="margin_container/v_box_container/h_box_container/export_container/pick_map_button" to="." method="_on_pick_map_button_pressed"]
 [connection signal="pressed" from="margin_container/v_box_container/h_box_container/export_container/h_box_container2/export_file_picker" to="." method="_on_path_picker_button_pressed"]
 [connection signal="pressed" from="margin_container/v_box_container/h_box_container/export_container/export_button" to="." method="_on_export_button_pressed"]
+[connection signal="text_changed" from="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container2/author_name" to="." method="_on_author_name_text_changed"]
+[connection signal="text_changed" from="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container/pack_name" to="." method="_on_pack_name_text_changed"]
+[connection signal="pressed" from="margin_container/v_box_container/h_box_container/Manifest_container/create_template_button" to="." method="_on_create_template_button_pressed"]
 [connection signal="close_requested" from="level_picker_window" to="." method="_on_level_picker_window_close_requested"]
 [connection signal="dir_selected" from="file_dialog" to="." method="_on_file_dialog_dir_selected"]
 

@@ -4,6 +4,8 @@ extends Control
 var directory_list: VBoxContainer
 var file_names: Array
 var config = ConfigFile.new()
+var author_name: String
+var pack_name: String
 
 func _ready():
 	add_to_group("level_exporter_menu")
@@ -11,6 +13,9 @@ func _ready():
 	%export_dir.text = config.get_value("settings", "export_dir", ProjectSettings.globalize_path("user://custom_levels"))
 	%current_map.text = config.get_value("settings", "current_map", "")
 	directory_list = %level_picker_window.get_node("%levels_list")
+	_check_folder_exists()
+	if !DirAccess.dir_exists_absolute("res://stages-unpacked"):
+		DirAccess.make_dir_absolute("res://stages-unpacked")
 
 func _on_export_button_pressed() -> void:
 	var export_dir = %export_dir.text
@@ -25,8 +30,8 @@ func _on_export_button_pressed() -> void:
 		zip_writer.close()
 		if OS.has_feature("macos"):
 			export_dir = "file://" + export_dir
-		OS.shell_open(export_dir)
 		file_names = []
+		OS.shell_open(export_dir)
 
 func _pack_godot_files(files, zip_writer):
 	zip_writer.add_directory(".godot/imported/")
@@ -111,3 +116,31 @@ func _on_path_picker_button_pressed() -> void:
 func _on_export_dir_text_changed(new_text) -> void:
 	config.set_value("settings", "export_dir", new_text)
 	config.save("user://level_exporter.cfg")
+
+
+func _on_author_name_text_changed(new_text: String) -> void:
+	author_name = new_text
+	_check_folder_exists()
+
+func _on_pack_name_text_changed(new_text: String) -> void:
+	pack_name = new_text
+	_check_folder_exists()
+
+func _on_create_template_button_pressed() -> void:
+	if !_check_folder_exists():
+		DirAccess.make_dir_absolute("res://stages-unpacked/" + author_name + "-" + pack_name)
+		OS.shell_open(ProjectSettings.globalize_path("res://stages-unpacked/" + author_name + "-" + pack_name))
+		DirAccess.copy_absolute(ProjectSettings.globalize_path("res://addons/nophenia_level_exporter/resources/stage_testLevel.tscn"), ProjectSettings.globalize_path("res://stages-unpacked/" + author_name + "-" + pack_name + "/" + pack_name + ".tscn"))
+	_check_folder_exists()
+
+func _check_folder_exists() -> bool:
+	if DirAccess.dir_exists_absolute("res://stages-unpacked/" + author_name + "-" + pack_name):
+		%create_template_button.disabled = true
+		%create_template_button.text = "Folder already exists"
+		return true
+	else:
+		%create_template_button.disabled = false
+		%create_template_button.text = "Create template"
+		return false
+		
+		
