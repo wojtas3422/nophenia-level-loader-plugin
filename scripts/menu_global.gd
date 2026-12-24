@@ -155,7 +155,7 @@ func _on_create_template_button_pressed() -> void:
 		var currentMapPathFull: String = "res://stages-unpacked/" + author_name + "-" + pack_name
 		DirAccess.make_dir_absolute(currentMapPathFull)
 		OS.shell_open(ProjectSettings.globalize_path(currentMapPathFull))
-		DirAccess.copy_absolute(ProjectSettings.globalize_path("res://addons/nophenia_level_exporter/resources/stage_testLevel.tscn"), ProjectSettings.globalize_path(currentMapPathFull + "/" + pack_name + ".tscn"))
+		DirAccess.copy_absolute(ProjectSettings.globalize_path("res://addons/nophenia_level_exporter/resources/stage_testLevel.tscn"), ProjectSettings.globalize_path(currentMapPathFull + "/" + author_name + "-" + pack_name + ".tscn"))
 		
 		%current_map.text = currentMapPathFull
 		config.set_value("settings", "current_map", currentMapPathFull)
