@@ -25,7 +25,7 @@ After that select the folder you want the nophenia project to be extracted to an
 ![GDRE prompt for extracting nophenia](guideImages/extract.png)
 
 ## Downloding godot and importing the project
-Download [Godot 4.7](https://godotengine.org/download/archive/)
+Download [Godot 4.7.2](https://godotengine.org/download/archive/4.7.2-stable/)
 
 ![godot download page, version 4.7](guideImages/godot.png)
 
@@ -38,30 +38,7 @@ Press "Import" and open up your extracted nophenia folder and choose ``project.g
 Then press "Import" when prompted. Godot should open the nophenia project.
 
 ## Making custom levels
-Create a folder called stages-unpacked inside the ``res://`` path
-
-![res://stages-unpacked](guideImages/folder.png)
-
-Inside it create a folder that follows the naming scheme of ``author-packName`` (for example wojtasa-testLevel).
-[A sample ``stage_template.tscn`` is included in the releases page to help you get started.](https://github.com/wojtas3422/nophenia-level-loader-plugin/releases)
-Move the scene file into your ``author-packName`` folder and open it.
-Rename the two highlighted nodes to your stage's name.
-You might want to take a look at the properties the stage_stageName node has in the insepctor on the right side after left clicking it.
-
-![stage_stageName and stageName nodes highlighted](guideImages/templateRename.png)
-
-That's it! Start making your own level using any tools godot provides. You can additionally use assets included in the game provided you don't copy them over to your folder and use them from the project directly. The level itself will be unpacked inside the game using the same directory structure you created. You are free to create any folders and scripts for your stage.
-
-## Testing the level
-The easiest way to test your level is to make it the main scene and press play on the top right corner of your screen or by pressing ``F5``.
-
-![Right click the scene file -> Set as Main scene](guideImages/mainScene.png)
-
-### Making level "packs"
-The level loader extracts the zip file as is into ``res://``, if it includes the proper folder structure. [The teleport menu mod](https://github.com/wojtas3422/nophenia-teleport-menu) (which is currently the only way of accessing custom levels) searches the ``res://stages-unpacked/`` folder for valid stage folders and ``stage_*.tscn`` files, which means every stage should be visible if you follow the naming convention.
-
-## Exporting your level
-The recommended way of exporting your levels is by using the godot plugin.
+The recommended way of exporting and making your levels is by using the godot plugin.
 
 Download the ``nophenia_level_exporter_plugin.zip`` file from the [releases page.](https://github.com/wojtas3422/nophenia-level-loader-plugin/releases)
 
@@ -73,4 +50,40 @@ Your folder structure should look as in the following picture:
 
 Then press "Project" at the top left corner of godot -> Project settings -> Plugins -> Check "nophenia Level Exporter"
 
-A tab should appear on the top of the godot window. Use it to export your level.
+A tab should appear on the top of the godot window. Use it to create and export your level.
+
+### Making and exporting your map
+After opening the level exporter tab fill out your name and your map pack name and press "Create Template".
+![Map creator / template creator ui](guideImages/mapCreator.png)
+
+This will create the neccessary folders for your map.
+
+ **Remember to keep only one .tscn file in the map root, if you need to import your .tscn files make a subfolder for them.**
+
+![Template directory for a map](guideImages/template.png)
+
+
+Rename the first two nodes in your map so they match the map name
+
+![Nodes to rename, "stage_stageName" and "stageName"](guideImages/templateRename.png)
+
+
+That's it! Start making your own level using any tools godot provides. You can additionally use assets included in the game provided you don't copy them over to your folder and use them from the project directly. The level itself will be unpacked inside the game using the same directory structure you created. You are free to create any folders and scripts for your stage.
+
+## Testing the level
+The easiest way to test your level is to make it the main scene and press play on the top right corner of your screen or by pressing ``F5``.
+
+![Right click the scene file -> Set as Main scene](guideImages/mainScene.png)
+
+## Exporting your level
+After you finished making your level head back to the level exporter tab. Pick your map for export. And press "Export map".
+
+**Make sure the export directory is correct. Currently it assumes you launched modded nophenia at least once. If there are any errors during export fix your export directory first!**
+
+![Export ui for maps](guideImages/export.png)
+
+After that the folder containing your map should open. You can now share it with anyone.
+
+
+### Making level "packs"
+Currently you can only have one map per one map "pack". To have maps leading into other maps you will have to create a new map "pack". Having one map leading into the another will work when you just point a interactable to it. Additionally if you publish your map on the multiplayer mod map index it will automatically download your next map if you use a interactable so you don't have to worry with people not installing every pack manually.
