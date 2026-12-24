@@ -87,4 +87,4 @@ After that the folder containing your map should open. You can now share it with
 
 
 ### Making level "packs"
-Currently you can only have one map per one map "pack". To have maps leading into other maps you will have to create a new map "pack". Having one map leading into the another will work when you just point a interactable to it. Additionally if you publish your map on the multiplayer mod map index it will automatically download your next map if you use a interactable so you don't have to worry with people not installing every pack manually.
+Currently you can only have one map per one map "pack". To have maps leading into other maps you will have to create a new map "pack". Having one map leading into the another will work when you just point a interactable to it. Additionally if you publish your map on the multiplayer mod map index it will automatically download your next map if you use a interactable so you don't have to worry about people not installing every pack manually.
