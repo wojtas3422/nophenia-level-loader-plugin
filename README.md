@@ -54,6 +54,7 @@ A tab should appear on the top of the godot window. Use it to create and export 
 
 ### Making and exporting your map
 After opening the level exporter tab fill out your name and your map pack name and press "Create Template".
+
 ![Map creator / template creator ui](guideImages/mapCreator.png)
 
 This will create the neccessary folders for your map.
