@@ -20,6 +20,28 @@ func _ready():
 func _on_export_button_pressed() -> void:
 	var export_dir = %export_dir.text
 	var package_name = %current_map.text.split("/")[-1]
+	
+	var oneTscn: bool = false
+	var mapFile: String
+	for file in DirAccess.get_files_at(%current_map.text):
+		if oneTscn:
+			OS.alert("Only one .tscn file allowed in project root.\nMove your other .tscn files into a subfolder and leave the main stage file at the map root.", "Error")
+			return
+		if file.get_extension() == "tscn":
+			oneTscn = true
+			mapFile = file
+	
+	if oneTscn == false:
+		OS.alert("Missing main stage file. Move or create your main stage file at the project root.\n\nTip: The map creator does this for you.")
+		return
+
+	if mapFile.get_basename() != %current_map.text.split("/")[-1].split("-")[-1]:
+		var format_string = "Map name doesn't match folder name. Make sure your main .tscn file has the same name as your map file.\n\nIf unsure: rename %s to %s"
+		var error_string = format_string % [mapFile, %current_map.text.split("/")[-1].split("-")[-1] + ".tscn"]
+		OS.alert(error_string, "Error")
+		return
+		
+	
 	if !export_dir.is_empty() && !package_name.is_empty():
 		var zip_writer = ZIPPacker.new()
 		
@@ -117,7 +139,6 @@ func _on_export_dir_text_changed(new_text) -> void:
 	config.set_value("settings", "export_dir", new_text)
 	config.save("user://level_exporter.cfg")
 
-
 func _on_author_name_text_changed(new_text: String) -> void:
 	author_name = new_text
 	_check_folder_exists()
@@ -127,10 +148,18 @@ func _on_pack_name_text_changed(new_text: String) -> void:
 	_check_folder_exists()
 
 func _on_create_template_button_pressed() -> void:
+	if author_name.is_empty() || pack_name.is_empty():
+			OS.alert("Author name and map name cannot be empty.", "Error")
+			return
 	if !_check_folder_exists():
-		DirAccess.make_dir_absolute("res://stages-unpacked/" + author_name + "-" + pack_name)
-		OS.shell_open(ProjectSettings.globalize_path("res://stages-unpacked/" + author_name + "-" + pack_name))
-		DirAccess.copy_absolute(ProjectSettings.globalize_path("res://addons/nophenia_level_exporter/resources/stage_testLevel.tscn"), ProjectSettings.globalize_path("res://stages-unpacked/" + author_name + "-" + pack_name + "/" + pack_name + ".tscn"))
+		var currentMapPathFull: String = "res://stages-unpacked/" + author_name + "-" + pack_name
+		DirAccess.make_dir_absolute(currentMapPathFull)
+		OS.shell_open(ProjectSettings.globalize_path(currentMapPathFull))
+		DirAccess.copy_absolute(ProjectSettings.globalize_path("res://addons/nophenia_level_exporter/resources/stage_testLevel.tscn"), ProjectSettings.globalize_path(currentMapPathFull + "/" + pack_name + ".tscn"))
+		
+		%current_map.text = currentMapPathFull
+		config.set_value("settings", "current_map", currentMapPathFull)
+		config.save("user://level_exporter.cfg")
 	_check_folder_exists()
 
 func _check_folder_exists() -> bool:
@@ -142,5 +171,3 @@ func _check_folder_exists() -> bool:
 		%create_template_button.disabled = false
 		%create_template_button.text = "Create template"
 		return false
-		
-		

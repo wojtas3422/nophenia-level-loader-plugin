@@ -44,6 +44,7 @@ size_flags_horizontal = 3
 
 [node name="label" type="Label" parent="margin_container/v_box_container/h_box_container/export_container" unique_id=71139903]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "Export map"
 horizontal_alignment = 1
 
@@ -62,6 +63,7 @@ text = "Currently selected map: "
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+text = "res://stages-unpacked/wojtasa-firstMap"
 placeholder_text = "Pick a map first..."
 editable = false
 
@@ -76,7 +78,7 @@ text = "Export directory:"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "/home/wojtas/.local/share/nophenia/custom_levels"
+text = "C:/Users/wojtasa/AppData/Roaming/nophenia_mp/custom_levels"
 
 [node name="export_file_picker" type="Button" parent="margin_container/v_box_container/h_box_container/export_container/h_box_container2" unique_id=976907500]
 layout_mode = 2
@@ -97,7 +99,7 @@ horizontal_alignment = 1
 
 [node name="label2" type="Label" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=843355256]
 layout_mode = 2
-text = "Creates a template map for you. Remember to keep stage.tscn file consistently named with the map pack folder."
+text = "Creates a template map and prepares needed folders for you."
 autowrap_mode = 3
 
 [node name="h_box_container2" type="HBoxContainer" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=1572833937]
