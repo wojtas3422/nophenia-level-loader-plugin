@@ -35,9 +35,9 @@ func _on_export_button_pressed() -> void:
 		OS.alert("Missing main stage file. Move or create your main stage file at the project root.\n\nTip: The map creator does this for you.")
 		return
 
-	if mapFile.get_basename() != %current_map.text.split("/")[-1].split("-")[-1]:
+	if mapFile.get_basename() != %current_map.text.split("/")[-1]:
 		var format_string = "Map name doesn't match folder name. Make sure your main .tscn file has the same name as your map file.\n\nIf unsure: rename %s to %s"
-		var error_string = format_string % [mapFile, %current_map.text.split("/")[-1].split("-")[-1] + ".tscn"]
+		var error_string = format_string % [mapFile, %current_map.text.split("/")[-1] + ".tscn"]
 		OS.alert(error_string, "Error")
 		return
 		
