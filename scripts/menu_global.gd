@@ -4,7 +4,6 @@ extends Control
 var directory_list: VBoxContainer
 var file_names: Array
 var config = ConfigFile.new()
-var author_name: String
 var pack_name: String
 
 func _ready():
@@ -24,7 +23,7 @@ func _on_export_button_pressed() -> void:
 	var oneTscn: bool = false
 	var mapFile: String
 	for file in DirAccess.get_files_at(%current_map.text):
-		if oneTscn:
+		if oneTscn and file.get_extension() == "tscn":
 			OS.alert("Only one .tscn file allowed in project root.\nMove your other .tscn files into a subfolder and leave the main stage file at the map root.", "Error")
 			return
 		if file.get_extension() == "tscn":
@@ -42,43 +41,50 @@ func _on_export_button_pressed() -> void:
 		return
 		
 	
+	if !DirAccess.dir_exists_absolute(export_dir):
+		OS.alert("Export directory doesn't exist. Update it to an existing folder.", "Error")
+		return
+		
 	if !export_dir.is_empty() && !package_name.is_empty():
 		var zip_writer = ZIPPacker.new()
 		
 		zip_writer.open(export_dir.path_join(package_name + ".zip"))
 		zip_writer.add_directory("stages-unpacked".path_join(package_name))
-		_pack_files_in_dir("res://stages-unpacked".path_join(package_name), zip_writer)
-		_pack_godot_files(file_names, zip_writer)
+		var packed_files_temp = []
+		var full_file_paths = _pack_files_in_dir("res://stages-unpacked".path_join(package_name), zip_writer, package_name, packed_files_temp)
+		_pack_godot_files(full_file_paths, zip_writer, package_name)
 		zip_writer.close()
 		if OS.has_feature("macos"):
 			export_dir = "file://" + export_dir
 		file_names = []
 		OS.shell_open(export_dir)
 
-func _pack_godot_files(files, zip_writer):
+func _pack_godot_files(files, zip_writer, package_name):
 	zip_writer.add_directory(".godot/imported/")
-	var godot_files = DirAccess.get_files_at("res://.godot/imported/")
-	var files_to_pack: Array
-	for _file in files:
-		for _godot_file in godot_files:
-			if _godot_file.contains(_file):
-				files_to_pack.append(_godot_file)
-	files_to_pack = unique_array_normalized(files_to_pack)
+	var files_to_pack: Array[String]
+	
+	for _file: String in files:
+		if _file.get_extension() == "import": continue
+		var import_file = "res://stages-unpacked".path_join(package_name).path_join(_file) + ".import"
+		var config = ConfigFile.new()
+		if !FileAccess.file_exists(ProjectSettings.globalize_path(import_file)): continue
+		
+		if config.load(import_file) == OK and config.has_section("remap"):
+			for key in config.get_section_keys("remap"):
+				if key.begins_with("path."):
+					var path = config.get_value("remap", key, "")
+					if !path.is_empty():
+						files_to_pack.append(path)
+	
 	for _file in files_to_pack:
-		zip_writer.start_file(".godot/imported/".path_join(_file))
-		var file_bytes = FileAccess.get_file_as_bytes("res://.godot/imported/".path_join(_file))
+		print(_file)
+		zip_writer.start_file(_file.replace("res://", ""))
+		var file_bytes = FileAccess.get_file_as_bytes(_file)
 		zip_writer.write_file(file_bytes)
 		zip_writer.close_file()
 
-# Stolen from https://forum.godotengine.org/t/remove-duplicate-entries-from-arrays/139268/12 :nia:
-func unique_array_normalized(array: Array) -> Array:
-	var output := {}
-	for element in array:
-		if not element in output:
-			output[element] = true
-	return output.keys()
 
-func _pack_files_in_dir(dir, zip_writer):
+func _pack_files_in_dir(dir, zip_writer, package_name, packed_files):
 	var files = DirAccess.get_files_at(dir)
 	var dirs_current = DirAccess.get_directories_at(dir)
 	var dirs_with_slash: Array
@@ -89,14 +95,17 @@ func _pack_files_in_dir(dir, zip_writer):
 		if _file.ends_with("/"):
 			# Actions if a dir
 			zip_writer.add_directory(dir.path_join(_file).replace("res://", ""))
-			_pack_files_in_dir(dir.path_join(_file), zip_writer)
+			_pack_files_in_dir(dir.path_join(_file), zip_writer, package_name, packed_files)
 		else:
-			# Actions if a file
+			# Actions if a file 
 			zip_writer.start_file(dir.path_join(_file).replace("res://", ""))
 			var file_bytes = FileAccess.get_file_as_bytes(dir.path_join(_file))
 			zip_writer.write_file(file_bytes)
+			packed_files.append(dir.path_join(_file).replace("res://stages-unpacked".path_join(package_name), ""))
 			zip_writer.close_file()
 			file_names.append(_file)
+	
+	return packed_files
 
 func generate_dir_buttons() -> void:
 	var levels = ResourceLoader.list_directory("res://stages-unpacked")
@@ -139,23 +148,19 @@ func _on_export_dir_text_changed(new_text) -> void:
 	config.set_value("settings", "export_dir", new_text)
 	config.save("user://level_exporter.cfg")
 
-func _on_author_name_text_changed(new_text: String) -> void:
-	author_name = new_text
-	_check_folder_exists()
-
 func _on_pack_name_text_changed(new_text: String) -> void:
 	pack_name = new_text
 	_check_folder_exists()
 
 func _on_create_template_button_pressed() -> void:
-	if author_name.is_empty() || pack_name.is_empty():
-			OS.alert("Author name and map name cannot be empty.", "Error")
+	if pack_name.is_empty():
+			OS.alert("Map name cannot be empty.", "Error")
 			return
 	if !_check_folder_exists():
-		var currentMapPathFull: String = "res://stages-unpacked/" + author_name + "-" + pack_name
+		var currentMapPathFull: String = "res://stages-unpacked/" + pack_name
 		DirAccess.make_dir_absolute(currentMapPathFull)
 		OS.shell_open(ProjectSettings.globalize_path(currentMapPathFull))
-		DirAccess.copy_absolute(ProjectSettings.globalize_path("res://addons/nophenia_level_exporter/resources/stage_testLevel.tscn"), ProjectSettings.globalize_path(currentMapPathFull + "/" + author_name + "-" + pack_name + ".tscn"))
+		DirAccess.copy_absolute(ProjectSettings.globalize_path("res://addons/nophenia_level_exporter/resources/stage_testLevel.tscn"), ProjectSettings.globalize_path(currentMapPathFull + "/" + pack_name + ".tscn"))
 		
 		%current_map.text = currentMapPathFull
 		config.set_value("settings", "current_map", currentMapPathFull)
@@ -163,7 +168,7 @@ func _on_create_template_button_pressed() -> void:
 	_check_folder_exists()
 
 func _check_folder_exists() -> bool:
-	if DirAccess.dir_exists_absolute("res://stages-unpacked/" + author_name + "-" + pack_name):
+	if DirAccess.dir_exists_absolute("res://stages-unpacked/" + pack_name):
 		%create_template_button.disabled = true
 		%create_template_button.text = "Folder already exists"
 		return true

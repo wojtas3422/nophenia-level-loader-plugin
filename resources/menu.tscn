@@ -63,7 +63,7 @@ text = "Currently selected map: "
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "res://stages-unpacked/wojtasa-firstMap"
+text = "res://stages-unpacked/nia_obby"
 placeholder_text = "Pick a map first..."
 editable = false
 
@@ -78,7 +78,7 @@ text = "Export directory:"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "C:/Users/wojtasa/AppData/Roaming/nophenia_mp/custom_levels"
+text = "/home/wojtasa/.local/share/nophenia/custom_levels"
 
 [node name="export_file_picker" type="Button" parent="margin_container/v_box_container/h_box_container/export_container/h_box_container2" unique_id=976907500]
 layout_mode = 2
@@ -94,6 +94,7 @@ size_flags_horizontal = 3
 
 [node name="label" type="Label" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=965855371]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "Map creator"
 horizontal_alignment = 1
 
@@ -101,19 +102,6 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "Creates a template map and prepares needed folders for you."
 autowrap_mode = 3
-
-[node name="h_box_container2" type="HBoxContainer" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=1572833937]
-layout_mode = 2
-
-[node name="label" type="Label" parent="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container2" unique_id=1888786867]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Author name:"
-
-[node name="author_name" type="LineEdit" parent="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container2" unique_id=322347037]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
 
 [node name="h_box_container" type="HBoxContainer" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=2052193849]
 layout_mode = 2
@@ -132,7 +120,8 @@ size_flags_horizontal = 3
 [node name="create_template_button" type="Button" parent="margin_container/v_box_container/h_box_container/Manifest_container" unique_id=590165442]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Create template"
+disabled = true
+text = "Folder already exists"
 
 [node name="level_picker_window" parent="." unique_id=1496627638 instance=ExtResource("2_dfypj")]
 unique_name_in_owner = true
@@ -154,7 +143,6 @@ deleting_enabled = false
 [connection signal="pressed" from="margin_container/v_box_container/h_box_container/export_container/pick_map_button" to="." method="_on_pick_map_button_pressed"]
 [connection signal="pressed" from="margin_container/v_box_container/h_box_container/export_container/h_box_container2/export_file_picker" to="." method="_on_path_picker_button_pressed"]
 [connection signal="pressed" from="margin_container/v_box_container/h_box_container/export_container/export_button" to="." method="_on_export_button_pressed"]
-[connection signal="text_changed" from="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container2/author_name" to="." method="_on_author_name_text_changed"]
 [connection signal="text_changed" from="margin_container/v_box_container/h_box_container/Manifest_container/h_box_container/pack_name" to="." method="_on_pack_name_text_changed"]
 [connection signal="pressed" from="margin_container/v_box_container/h_box_container/Manifest_container/create_template_button" to="." method="_on_create_template_button_pressed"]
 [connection signal="close_requested" from="level_picker_window" to="." method="_on_level_picker_window_close_requested"]
