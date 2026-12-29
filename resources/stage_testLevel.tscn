@@ -26,7 +26,6 @@ material = SubResource("StandardMaterial3D_c6mvh")
 [node name="stage_stageName" type="Node3D" unique_id=796103111 node_paths=PackedStringArray("_entrance")]
 script = ExtResource("1_5alpe")
 stage_name = "stageName"
-stage_name_alt = "stageName_alt"
 has_anomaly = false
 _entrance = [NodePath("entrances/entrance")]
 
