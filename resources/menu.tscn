@@ -63,7 +63,6 @@ text = "Currently selected map: "
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "res://stages-unpacked/nia_obby"
 placeholder_text = "Pick a map first..."
 editable = false
 
@@ -78,7 +77,6 @@ text = "Export directory:"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "/home/wojtasa/.local/share/nophenia/custom_levels"
 
 [node name="export_file_picker" type="Button" parent="margin_container/v_box_container/h_box_container/export_container/h_box_container2" unique_id=976907500]
 layout_mode = 2
