@@ -5,6 +5,7 @@ var directory_list: VBoxContainer
 var file_names: Array
 var config = ConfigFile.new()
 var pack_name: String
+var pack_author: String
 
 func _ready():
 	add_to_group("level_exporter_menu")
@@ -152,6 +153,9 @@ func _on_pack_name_text_changed(new_text: String) -> void:
 	pack_name = new_text
 	_check_folder_exists()
 
+func _on_pack_author_changed(new_author: String) -> void:
+	pack_author = new_author
+
 func _on_create_template_button_pressed() -> void:
 	if pack_name.is_empty():
 			OS.alert("Map name cannot be empty.", "Error")
@@ -160,12 +164,50 @@ func _on_create_template_button_pressed() -> void:
 		var currentMapPathFull: String = "res://stages-unpacked/" + pack_name
 		DirAccess.make_dir_absolute(currentMapPathFull)
 		OS.shell_open(ProjectSettings.globalize_path(currentMapPathFull))
-		DirAccess.copy_absolute(ProjectSettings.globalize_path("res://addons/nophenia_level_exporter/resources/stage_testLevel.tscn"), ProjectSettings.globalize_path(currentMapPathFull + "/" + pack_name + ".tscn"))
+		var currentStagePathFull := ProjectSettings.globalize_path(currentMapPathFull + "/" + pack_name + ".tscn")
+		DirAccess.copy_absolute(ProjectSettings.globalize_path("res://addons/nophenia_level_exporter/resources/stage_testLevel.tscn"), currentStagePathFull)
+		
+		if not edit_created_scene(currentStagePathFull):
+			OS.alert("Map modifications failed.", "Error")
 		
 		%current_map.text = currentMapPathFull
 		config.set_value("settings", "current_map", currentMapPathFull)
 		config.save("user://level_exporter.cfg")
 	_check_folder_exists()
+
+func edit_created_scene(path: String) -> bool:
+	var packed := load(path) as PackedScene
+	if packed == null:
+		OS.alert("Could not load scene " + path, "Error")
+		return false
+	
+	var root := packed.instantiate()
+	root.name = "stage_" + pack_name
+	
+	var pack_stage := root.get_node_or_null("stageName")
+	if pack_stage == null:
+		OS.alert("Could not find stageName node", "Error")
+		root.free()
+		return false
+	pack_stage.name = pack_name
+	
+	root.set("stage_name", pack_name)
+	root.set("stage_author", pack_author)
+	
+	var err := packed.pack(root)
+	if err != OK:
+		OS.alert("Pack failed: " + error_string(err), "Error")
+		root.free()
+		return false
+	
+	err = ResourceSaver.save(packed, path)
+	if err != OK:
+		OS.alert("Save failed: " + error_string(err), "Error")
+		root.free()
+		return false
+	
+	root.free()
+	return true
 
 func _check_folder_exists() -> bool:
 	if DirAccess.dir_exists_absolute("res://stages-unpacked/" + pack_name):
