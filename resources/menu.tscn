@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://by300xun5dft3"]
 
-[ext_resource type="Script" uid="uid://bpu52uxbpd32v" path="res://addons/nophenia_level_exporter/scripts/menu_global.gd" id="1_imxja"]
-[ext_resource type="PackedScene" uid="uid://cxnviugc48pd" path="res://addons/nophenia_level_exporter/resources/file_picker.tscn" id="2_dfypj"]
+[ext_resource type="Script" uid="uid://dbu13b4f2l8b2" path="res://nph bak/scripts/menu_global.gd" id="1_imxja"]
+[ext_resource type="PackedScene" uid="uid://cxnviugc48pd" path="res://nph bak/resources/file_picker.tscn" id="2_dfypj"]
 
 [node name="current_map" type="Control" unique_id=577197012]
 layout_mode = 3

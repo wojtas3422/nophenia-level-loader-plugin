@@ -21,44 +21,60 @@ func _on_export_button_pressed() -> void:
 	var export_dir = %export_dir.text
 	var package_name = %current_map.text.split("/")[-1]
 	
-	var oneTscn: bool = false
-	var mapFile: String
-	for file in DirAccess.get_files_at(%current_map.text):
-		if oneTscn and file.get_extension() == "tscn":
-			OS.alert("Only one .tscn file allowed in project root.\nMove your other .tscn files into a subfolder and leave the main stage file at the map root.", "Error")
-			return
-		if file.get_extension() == "tscn":
-			oneTscn = true
-			mapFile = file
-	
-	if oneTscn == false:
-		OS.alert("Missing main stage file. Move or create your main stage file at the project root.\n\nTip: The map creator does this for you.")
-		return
+	if !_validate_pack(export_dir, package_name): return
 
-	if mapFile.get_basename() != %current_map.text.split("/")[-1]:
-		var format_string = "Map name doesn't match folder name. Make sure your main .tscn file has the same name as your map file.\n\nIf unsure: rename %s to %s"
-		var error_string = format_string % [mapFile, %current_map.text.split("/")[-1] + ".tscn"]
-		OS.alert(error_string, "Error")
-		return
-		
+	var zip_writer = ZIPPacker.new()
 	
-	if !DirAccess.dir_exists_absolute(export_dir):
-		OS.alert("Export directory doesn't exist. Update it to an existing folder.", "Error")
-		return
+	zip_writer.open(export_dir.path_join(package_name + ".zip"))
+	zip_writer.add_directory("stages-unpacked".path_join(package_name))
+	var packed_files_temp = []
+	var full_file_paths = _pack_files_in_dir("res://stages-unpacked".path_join(package_name), zip_writer, package_name, packed_files_temp)
+	_pack_godot_files(full_file_paths, zip_writer, package_name)
+	zip_writer.close()
+	if OS.has_feature("macos"):
+		export_dir = "file://" + export_dir
+	file_names = []
+	OS.shell_open(export_dir)
 		
-	if !export_dir.is_empty() && !package_name.is_empty():
-		var zip_writer = ZIPPacker.new()
+func _validate_pack(export_dir, package_name) -> bool:
+		var oneTscn: bool = false
+		var mapFile: String
 		
-		zip_writer.open(export_dir.path_join(package_name + ".zip"))
-		zip_writer.add_directory("stages-unpacked".path_join(package_name))
-		var packed_files_temp = []
-		var full_file_paths = _pack_files_in_dir("res://stages-unpacked".path_join(package_name), zip_writer, package_name, packed_files_temp)
-		_pack_godot_files(full_file_paths, zip_writer, package_name)
-		zip_writer.close()
-		if OS.has_feature("macos"):
-			export_dir = "file://" + export_dir
-		file_names = []
-		OS.shell_open(export_dir)
+		for file in DirAccess.get_files_at(%current_map.text):
+			if oneTscn and file.get_extension() == "tscn":
+				OS.alert("Only one .tscn file allowed in project root.\nMove your other .tscn files into a subfolder and leave the main stage file at the map root.", "Error")
+				return false
+			if file.get_extension() == "tscn":
+				oneTscn = true
+				mapFile = file
+		
+		if package_name.is_empty():
+			OS.alert("No map selected.")
+			return false
+		
+		if mapFile.get_basename().contains(" "):
+			OS.alert("Map name cannot contain spaces. Ususaly you should replace them with underscores ( _ )", "Error")
+			return false
+		
+		if !DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(%current_map.text)):
+			OS.alert("Selected map doesn't exist. Please select a map before exporting.", "Error")
+			return false
+			
+		if !DirAccess.dir_exists_absolute(export_dir):
+			OS.alert("Export directory doesn't exist. Update it to an existing folder.", "Error")
+			return false
+	
+		if oneTscn == false:
+			OS.alert("Missing main stage file. Move or create your main stage file at the project root.\n\nTip: The map creator does this for you.", "Error")
+			return false
+
+		if mapFile.get_basename() != %current_map.text.split("/")[-1]:
+			var format_string = "Map name doesn't match folder name. Make sure your main .tscn file has the same name as your map file.\n\nIf unsure: rename %s to %s"
+			var error_string = format_string % [mapFile, %current_map.text.split("/")[-1] + ".tscn"]
+			OS.alert(error_string, "Error")
+			return false
+
+		return true
 
 func _pack_godot_files(files, zip_writer, package_name):
 	zip_writer.add_directory(".godot/imported/")
@@ -78,12 +94,10 @@ func _pack_godot_files(files, zip_writer, package_name):
 						files_to_pack.append(path)
 	
 	for _file in files_to_pack:
-		print(_file)
 		zip_writer.start_file(_file.replace("res://", ""))
 		var file_bytes = FileAccess.get_file_as_bytes(_file)
 		zip_writer.write_file(file_bytes)
 		zip_writer.close_file()
-
 
 func _pack_files_in_dir(dir, zip_writer, package_name, packed_files):
 	var files = DirAccess.get_files_at(dir)
@@ -160,6 +174,11 @@ func _on_create_template_button_pressed() -> void:
 	if pack_name.is_empty():
 			OS.alert("Map name cannot be empty.", "Error")
 			return
+	
+	if pack_name.contains(" "):
+		OS.alert("Map name cannot contain spaces. Ususaly you should replace them with underscores ( _ )", "Error")
+		return
+		
 	if !_check_folder_exists():
 		var currentMapPathFull: String = "res://stages-unpacked/" + pack_name
 		DirAccess.make_dir_absolute(currentMapPathFull)
